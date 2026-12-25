@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import fallbackParcel from "../assets/svg/fallback-parcel.svg";
+import fallbackVilla from "../assets/svg/fallback-villa.svg";
 import { createMassingScene, detectWebGL } from "../three/createMassingScene.js";
+import useScrollProgress from "../hooks/useScrollProgress.js";
 
-export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
+export default function MassingCanvas({ reducedMotion }) {
   const canvasRef = useRef(null);
   const apiRef = useRef(null);
   const [webgl, setWebgl] = useState(true);
   const [failed, setFailed] = useState(false);
+  const scrollProgress = useScrollProgress();
 
   useEffect(() => {
     setWebgl(detectWebGL());
@@ -18,8 +20,7 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
     try {
       api = createMassingScene(canvasRef.current, { reducedMotion });
       apiRef.current = api;
-      api.setSun(sun);
-      api.setWireframe(wireframe);
+      api.setScroll(scrollProgress);
     } catch (error) {
       console.error(error);
       setFailed(true);
@@ -31,18 +32,14 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
   }, [webgl, reducedMotion]);
 
   useEffect(() => {
-    apiRef.current?.setSun(sun);
-  }, [sun]);
-
-  useEffect(() => {
-    apiRef.current?.setWireframe(wireframe);
-  }, [wireframe]);
+    apiRef.current?.setScroll(scrollProgress);
+  }, [scrollProgress]);
 
   if (!webgl || failed) {
     return (
       <div className="massing-fallback" data-testid="webgl-fallback">
-        <img src={fallbackParcel} alt="Katastrski načrt parcele z odmiki in sloji dovoljenj" />
-        <p>3D pogled ni na voljo. Prikazujemo katastrski načrt parcele in sloje dovoljenj.</p>
+        <img src={fallbackVilla} alt="Dvonadstropna hiša z lesenimi letvami na parceli z odmiki" />
+        <p>3D pogled ni na voljo. Prikazujemo hišo na parceli z odmiki in sloji dovoljenj.</p>
       </div>
     );
   }
@@ -52,7 +49,7 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
       ref={canvasRef}
       className="massing-canvas"
       data-testid="hero-canvas"
-      aria-label="Interaktivni 3D katastrski načrt parcele in slojev dovoljenj"
+      aria-label="Samodejni 3D prikaz dvonadstropne hiše z lesenimi letvami na parceli z odmiki"
     />
   );
 }

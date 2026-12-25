@@ -1,4 +1,3 @@
-import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import MassingCanvas from "../components/MassingCanvas.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -9,24 +8,20 @@ import parcelDiligence from "../assets/svg/parcel-diligence.svg";
 import permitLayers from "../assets/svg/permit-layers.svg";
 import sitePlan from "../assets/svg/site-plan.svg";
 import computingArt from "../assets/svg/pillar-computing.svg";
+import exampleHouse from "../assets/svg/example-house-parcel.svg";
+import exampleOffice from "../assets/svg/example-office-parcel.svg";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
-
-function sunCaption(value) {
-  if (value < 0.28) return "Jutro";
-  if (value < 0.55) return "Poldne";
-  return "Zlata ura";
-}
 
 export default function LandingPage() {
   const reducedMotion = usePrefersReducedMotion();
-  const [sun, setSun] = useState(0.22);
-  const [wireframe, setWireframe] = useState(false);
-  const caption = useMemo(() => sunCaption(sun), [sun]);
 
   return (
-    <>
+    <div className="landing-page">
+      <div className="scene-stage">
+        <MassingCanvas reducedMotion={reducedMotion} />
+      </div>
+
       <section className="hero" data-testid="hero">
-        <MassingCanvas sun={sun} wireframe={wireframe} reducedMotion={reducedMotion} />
         <div className="hero__overlay">
           <p className="eyebrow">Gradbena dovoljenja · parcele · Maribor</p>
           <h1>Mupra d.o.o.</h1>
@@ -39,37 +34,6 @@ export default function LandingPage() {
               Kontakt
             </Link>
           </div>
-        </div>
-        <div className="hero__controls" data-testid="hero-controls">
-          <label className="sun-control">
-            <span>
-              Sonce · <strong data-testid="sun-label">{caption}</strong>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              value={sun}
-              data-testid="sun-slider"
-              aria-label="Kot sonca in čas dneva"
-              onChange={(event) => setSun(Number(event.target.value))}
-            />
-            <span className="sun-control__scale">
-              <em>Jutro</em>
-              <em>Poldne</em>
-              <em>Zlata ura</em>
-            </span>
-          </label>
-          <button
-            type="button"
-            className={`btn btn--toggle ${wireframe ? "is-on" : ""}`}
-            data-testid="wireframe-toggle"
-            aria-pressed={wireframe}
-            onClick={() => setWireframe((value) => !value)}
-          >
-            {wireframe ? "Polni parcelni sloji" : "Katastrski načrt"}
-          </button>
         </div>
       </section>
 
@@ -85,7 +49,40 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      <section className="section section--mist" id="postopek" data-testid="pipeline">
+      <section className="section section--mist" id="primeri" data-testid="examples">
+        <Reveal className="section__intro">
+          <p className="eyebrow">Primeri</p>
+          <h2>Dva primera umestitve na parcelo</h2>
+          <p>
+            Objekt zasnuje arhitekt. Mupra preveri parcelo, odmike, mnenja pristojnih organov in
+            pripravi dokumentacijo, da se zasnovani objekt lahko zakonito zgradi.
+          </p>
+        </Reveal>
+        <div className="examples">
+          <Reveal className="example-card">
+            <img src={exampleHouse} alt="Primer stanovanjske hiše na parceli 140/1 z odmiki" />
+            <p className="eyebrow">Primer 01 · stanovanjska hiša</p>
+            <h3>Hiša na parceli 140/1, Maribor</h3>
+            <p>
+              Dvonadstropna hiša z lesenimi letvami je že zasnovana. Pred nakupom preverimo
+              zemljiško knjigo in zazidljivost, nato odmike od meje in ceste ter prostorski okvir.
+              Sledi IZP, mnenja in DGD za gradbeno dovoljenje.
+            </p>
+          </Reveal>
+          <Reveal className="example-card">
+            <img src={exampleOffice} alt="Primer manjšega poslovnega objekta na parceli 218/4 z odmiki" />
+            <p className="eyebrow">Primer 02 · poslovni objekt</p>
+            <h3>Manjši poslovni objekt, parcela 218/4</h3>
+            <p>
+              Za manjši poslovni objekt uskladimo namensko rabo, dostop s ceste in odmike od
+              sosednjih parcel. Pripravimo urbanistični del projekta in vodimo postopek do
+              gradbenega dovoljenja ter kasneje PZI in PID.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--paper" id="postopek" data-testid="pipeline">
         <Reveal className="section__intro">
           <p className="eyebrow">Gradbeni zakon · GZ</p>
           <h2>Od idejne zasnove do izvedenih del</h2>
@@ -113,7 +110,7 @@ export default function LandingPage() {
         </p>
       </section>
 
-      <section className="section section--paper" id="storitve" data-testid="pillars">
+      <section className="section section--mist" id="storitve" data-testid="pillars">
         <Reveal className="section__intro">
           <p className="eyebrow">Dva stebra</p>
           <h2>Gradbeni inžiniring in računalništvo</h2>
@@ -142,7 +139,7 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      <section className="section section--mist" id="kontakt" data-testid="contact-section">
+      <section className="section section--paper" id="kontakt" data-testid="contact-section">
         <Reveal className="section__intro">
           <p className="eyebrow">Maribor</p>
           <h2>{company.contactTitle}</h2>
@@ -183,6 +180,6 @@ export default function LandingPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

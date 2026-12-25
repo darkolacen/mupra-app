@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Dvonadstropna hiša z lesenimi letvami na parceli z odmiki">
+  <rect width="960" height="640" fill="#eef3f5"/>
+  <g stroke="#c5d2d8" stroke-width="1">
+    <path d="M0 80h960M0 160h960M0 240h960M0 320h960M0 400h960M0 480h960M0 560h960"/>
+    <path d="M80 0v640M160 0v640M240 0v640M320 0v640M400 0v640M480 0v640M560 0v640M640 0v640M720 0v640M800 0v640M880 0v640"/>
+  </g>
+  <g fill="#e7efe4" stroke="#2f5f78" stroke-width="1.3">
+    <rect x="90" y="150" width="130" height="100"/>
+    <rect x="230" y="150" width="130" height="100"/>
+    <rect x="90" y="390" width="130" height="110"/>
+    <rect x="500" y="150" width="140" height="100"/>
+    <rect x="500" y="390" width="140" height="110"/>
+  </g>
+  <rect x="230" y="262" width="260" height="118" fill="#efd48a" stroke="#2f5f78" stroke-width="1.6"/>
+  <rect x="252" y="280" width="216" height="82" fill="none" stroke="#c9842a" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <g fill="none" stroke="#2f5f78" stroke-width="1.7">
+    <polygon points="286,352 392,392 498,352 392,312"/>
+    <polygon points="304,292 392,326 480,292 392,258"/>
+    <polygon points="304,292 304,352 392,392 392,326"/>
+    <polygon points="392,326 392,392 480,352 480,292"/>
+    <polygon points="328,236 404,266 472,236 396,206"/>
+    <polygon points="328,236 328,292 404,326 404,266"/>
+    <polygon points="404,266 404,326 472,292 472,236"/>
+    <rect x="348" y="312" width="28" height="26"/>
+    <rect x="392" y="322" width="28" height="26"/>
+    <rect x="438" y="308" width="22" height="36"/>
+    <rect x="352" y="248" width="24" height="22"/>
+    <rect x="392" y="256" width="24" height="22"/>
+  </g>
+  <g stroke="#9a6234" stroke-width="1.4">
+    <path d="M338 248v40M348 252v40M358 256v40M368 260v40M378 264v40M388 268v40M398 272v40"/>
+  </g>
+  <g fill="#f7fbfe" stroke="#2f5f78" stroke-width="1.2">
+    <rect x="680" y="210" width="180" height="46"/>
+    <rect x="680" y="266" width="180" height="46"/>
+    <rect x="680" y="322" width="180" height="46"/>
+    <rect x="680" y="378" width="180" height="46"/>
+  </g>
+  <g fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="16">
+    <text x="740" y="239">IZP</text>
+    <text x="740" y="295">DGD</text>
+    <text x="740" y="351">PZI</text>
+    <text x="740" y="407">PID</text>
+    <text x="332" y="328">140/1</text>
+  </g>
+  <g fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13">
+    <text x="28" y="36">MUPRA · HIŠA NA PARCELI Z ODMIKI</text>
+    <text x="28" y="612">ODMIKI · PROSTORSKI OKVIR · IZP → DGD → PZI → PID</text>
+  </g>
+</svg>
