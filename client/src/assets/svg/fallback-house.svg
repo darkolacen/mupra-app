@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="Hiša na parceli z odmiki">
+  <rect width="720" height="560" fill="#f4efe4"/>
+  <g stroke="#cfc4b0" stroke-width="1">
+    <path d="M40 40h640M40 80h640M40 120h640M40 160h640M40 200h640M40 240h640M40 280h640M40 320h640M40 360h640M40 400h640M40 440h640M40 480h640M40 520h640"/>
+    <path d="M40 40v480M80 40v480M120 40v480M160 40v480M200 40v480M240 40v480M280 40v480M320 40v480M360 40v480M400 40v480M440 40v480M480 40v480M520 40v480M560 40v480M600 40v480M640 40v480M680 40v480"/>
+  </g>
+  <polygon points="150,390 430,430 590,330 310,292" fill="#d7d3b8" stroke="#5d6b4a" stroke-width="2"/>
+  <polygon points="210,372 400,400 520,330 330,304" fill="none" stroke="#7d8a62" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <polygon points="268,338 392,356 448,318 324,300" fill="#f3eee4" stroke="#8a6840" stroke-width="1.5"/>
+  <polygon points="268,338 268,268 324,232 324,300" fill="#efe8da" stroke="#8a6840" stroke-width="1.5"/>
+  <polygon points="324,300 324,232 448,250 448,318" fill="#e8e0d0" stroke="#8a6840" stroke-width="1.5"/>
+  <polygon points="300,250 392,264 430,236 338,222" fill="#b08958" stroke="#8a6840" stroke-width="1.5"/>
+  <polygon points="300,250 300,214 338,188 338,222" fill="#c4a06a" stroke="#8a6840" stroke-width="1.5"/>
+  <polygon points="338,222 338,188 430,202 430,236" fill="#a67c4a" stroke="#8a6840" stroke-width="1.5"/>
+  <rect x="292" y="292" width="28" height="34" fill="#b7cdd4" opacity="0.85"/>
+  <rect x="332" y="298" width="28" height="34" fill="#b7cdd4" opacity="0.85"/>
+  <text x="168" y="418" fill="#5d6b4a" font-family="IBM Plex Mono, monospace" font-size="14">PARCELA</text>
+  <text x="338" y="392" fill="#7d8a62" font-family="IBM Plex Mono, monospace" font-size="13">ODMIKI</text>
+</svg>

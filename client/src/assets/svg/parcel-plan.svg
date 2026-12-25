@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Načrt parcele">
+  <rect width="640" height="420" fill="#f7f3ea"/>
+  <g stroke="#d9d0bf" stroke-width="1">
+    <path d="M24 24h592M24 56h592M24 88h592M24 120h592M24 152h592M24 184h592M24 216h592M24 248h592M24 280h592M24 312h592M24 344h592M24 376h592"/>
+    <path d="M24 24v372M56 24v372M88 24v372M120 24v372M152 24v372M184 24v372M216 24v372M248 24v372M280 24v372M312 24v372M344 24v372M376 24v372M408 24v372M440 24v372M472 24v372M504 24v372M536 24v372M568 24v372M600 24v372"/>
+  </g>
+  <rect x="92" y="70" width="456" height="280" fill="#e7e2cc" stroke="#5d6b4a" stroke-width="2.4"/>
+  <rect x="148" y="112" width="344" height="196" fill="none" stroke="#7d8a62" stroke-width="1.8" stroke-dasharray="10 7"/>
+  <rect x="214" y="154" width="168" height="112" fill="#f3eee4" stroke="#8a6840" stroke-width="1.6"/>
+  <rect x="246" y="176" width="36" height="28" fill="#b7cdd4"/>
+  <rect x="314" y="176" width="36" height="28" fill="#b7cdd4"/>
+  <text x="108" y="62" fill="#5d6b4a" font-family="IBM Plex Sans, sans-serif" font-size="16">ZEMLJIŠKA KNJIGA · PARCELA</text>
+  <text x="160" y="106" fill="#7d8a62" font-family="IBM Plex Sans, sans-serif" font-size="13">ODMIKI</text>
+  <text x="250" y="214" fill="#4a5854" font-family="IBM Plex Sans, sans-serif" font-size="14">OBJEKT</text>
+</svg>
