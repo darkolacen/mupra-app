@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const SKY = 0xe7eef2;
@@ -293,24 +292,14 @@ export function createMassingScene(canvas, { reducedMotion = false } = {}) {
   const wireMat = makeWireMaterials();
   const wireGround = new THREE.MeshBasicMaterial({ color: 0xf7f5ef });
 
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = !reducedMotion;
-  controls.dampingFactor = 0.06;
-  controls.enablePan = false;
-  controls.minDistance = 9;
-  controls.maxDistance = 24;
-  controls.minPolarAngle = 0.48;
-  controls.maxPolarAngle = 1.28;
-  controls.target.set(4.55, 0.48, -0.05);
-  controls.autoRotate = !reducedMotion;
-  controls.autoRotateSpeed = 0.38;
-  controls.update();
+  const lookTarget = new THREE.Vector3(4.55, 0.48, -0.05);
+  const baseCamera = camera.position.clone();
+  camera.lookAt(lookTarget);
 
-  const pointer = { x: 0, y: 0 };
-  const parallax = { x: 0, y: 0 };
   let sunT = 0.22;
   let frame = 0;
   let running = true;
+  const startedAt = performance.now();
 
   function applySun(t) {
     sunT = t;
@@ -361,28 +350,39 @@ export function createMassingScene(canvas, { reducedMotion = false } = {}) {
     camera.updateProjectionMatrix();
   }
 
-  function onPointerMove(event) {
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+  function scrollProgress() {
+    const hero = canvas.parentElement;
+    const span = Math.max(hero?.offsetHeight || window.innerHeight, 1);
+    return Math.min(1, Math.max(0, window.scrollY / span));
   }
 
-  canvas.addEventListener("pointermove", onPointerMove);
+  function applyScrollMotion() {
+    const progress = scrollProgress();
+    const elapsed = (performance.now() - startedAt) / 1000;
+    const idle = reducedMotion ? 0 : Math.sin(elapsed * 0.18) * 0.045;
+    applySun(0.2 + progress * 0.72 + idle);
+
+    if (reducedMotion) {
+      camera.position.copy(baseCamera);
+    } else {
+      camera.position.set(
+        baseCamera.x + Math.sin(elapsed * 0.16) * 0.28 + progress * 0.35,
+        baseCamera.y + Math.sin(elapsed * 0.12) * 0.08 - progress * 0.22,
+        baseCamera.z - progress * 0.55
+      );
+    }
+    camera.lookAt(lookTarget);
+  }
+
   window.addEventListener("resize", resize);
   resize();
-  applySun(sunT);
+  applyScrollMotion();
   applyWireframe(false);
 
   function tick() {
     if (!running) return;
     frame = requestAnimationFrame(tick);
-    if (!reducedMotion) {
-      parallax.x += (pointer.x * 0.28 - parallax.x) * 0.04;
-      parallax.y += (pointer.y * 0.14 - parallax.y) * 0.04;
-      camera.position.x += parallax.x * 0.01;
-      camera.position.y += -parallax.y * 0.008;
-    }
-    controls.update();
+    applyScrollMotion();
     renderer.render(scene, camera);
   }
   tick();
@@ -395,9 +395,7 @@ export function createMassingScene(canvas, { reducedMotion = false } = {}) {
     dispose() {
       running = false;
       cancelAnimationFrame(frame);
-      canvas.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", resize);
-      controls.dispose();
       wireMat.dispose();
       wireGround.dispose();
       envTexture.dispose();

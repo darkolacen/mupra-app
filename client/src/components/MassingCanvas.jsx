@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import fallbackParcel from "../assets/svg/fallback-parcel.svg";
 import { createMassingScene, detectWebGL } from "../three/createMassingScene.js";
 
-export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
+export default function MassingCanvas({ wireframe, reducedMotion }) {
   const canvasRef = useRef(null);
   const apiRef = useRef(null);
   const [webgl, setWebgl] = useState(true);
@@ -18,7 +18,6 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
     try {
       api = createMassingScene(canvasRef.current, { reducedMotion });
       apiRef.current = api;
-      api.setSun(sun);
       api.setWireframe(wireframe);
     } catch (error) {
       console.error(error);
@@ -29,10 +28,6 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
       api?.dispose();
     };
   }, [webgl, reducedMotion]);
-
-  useEffect(() => {
-    apiRef.current?.setSun(sun);
-  }, [sun]);
 
   useEffect(() => {
     apiRef.current?.setWireframe(wireframe);
@@ -52,7 +47,7 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
       ref={canvasRef}
       className="massing-canvas"
       data-testid="hero-canvas"
-      aria-label="Interaktivni 3D katastrski načrt parcele in slojev dovoljenj"
+      aria-label="3D katastrski načrt parcele in slojev dovoljenj"
     />
   );
 }

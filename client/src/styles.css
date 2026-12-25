@@ -138,6 +138,8 @@ p {
   min-height: 100vh;
   overflow: hidden;
   background: var(--paper-2);
+  pointer-events: none;
+  touch-action: pan-y;
 }
 
 .hero::before {
@@ -161,11 +163,12 @@ p {
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+  touch-action: pan-y;
 }
 
 .massing-canvas {
   display: block;
-  cursor: grab;
 }
 
 .massing-fallback {
@@ -208,6 +211,7 @@ p {
 .hero__overlay a,
 .hero__overlay .btn {
   pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .hero__lead {
@@ -226,41 +230,15 @@ p {
 .hero__controls {
   position: absolute;
   z-index: 3;
-  left: 50%;
+  right: 24px;
   bottom: 28px;
-  transform: translateX(-50%);
-  width: min(920px, calc(100% - 32px));
-  padding: 16px 18px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(47, 95, 120, 0.16);
-  backdrop-filter: blur(12px);
-  align-items: center;
-  justify-content: space-between;
+  max-width: calc(100% - 48px);
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
-.sun-control {
-  display: grid;
-  gap: 6px;
-  min-width: min(420px, 100%);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-}
-
-.sun-control input {
-  width: 100%;
-  accent-color: var(--timber);
-}
-
-.sun-control__scale {
-  display: flex;
-  justify-content: space-between;
-  color: #5c7380;
-}
-
-.sun-control__scale em {
-  font-style: normal;
+.hero__controls .btn {
+  white-space: nowrap;
 }
 
 .eyebrow {
@@ -601,18 +579,12 @@ p {
   }
 
   .hero__controls {
-    flex-direction: column;
-    align-items: stretch;
-    bottom: 12px;
-    padding: 12px;
+    right: 16px;
+    bottom: 16px;
   }
 
   .hero__overlay {
-    padding-bottom: 228px;
-  }
-
-  .sun-control__scale {
-    font-size: 0.68rem;
+    padding-bottom: 120px;
   }
 }
 

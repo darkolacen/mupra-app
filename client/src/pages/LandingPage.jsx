@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import MassingCanvas from "../components/MassingCanvas.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -11,22 +11,14 @@ import sitePlan from "../assets/svg/site-plan.svg";
 import computingArt from "../assets/svg/pillar-computing.svg";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
 
-function sunCaption(value) {
-  if (value < 0.28) return "Jutro";
-  if (value < 0.55) return "Poldne";
-  return "Zlata ura";
-}
-
 export default function LandingPage() {
   const reducedMotion = usePrefersReducedMotion();
-  const [sun, setSun] = useState(0.22);
   const [wireframe, setWireframe] = useState(false);
-  const caption = useMemo(() => sunCaption(sun), [sun]);
 
   return (
     <>
       <section className="hero" data-testid="hero">
-        <MassingCanvas sun={sun} wireframe={wireframe} reducedMotion={reducedMotion} />
+        <MassingCanvas wireframe={wireframe} reducedMotion={reducedMotion} />
         <div className="hero__overlay">
           <p className="eyebrow">Gradbena dovoljenja · parcele · Maribor</p>
           <h1>Mupra d.o.o.</h1>
@@ -38,38 +30,16 @@ export default function LandingPage() {
             <Link className="btn btn--ghost" to="/contact">
               Kontakt
             </Link>
+            <button
+              type="button"
+              className={`btn btn--toggle ${wireframe ? "is-on" : ""}`}
+              data-testid="wireframe-toggle"
+              aria-pressed={wireframe}
+              onClick={() => setWireframe((value) => !value)}
+            >
+              {wireframe ? "Polni parcelni sloji" : "Katastrski načrt"}
+            </button>
           </div>
-        </div>
-        <div className="hero__controls" data-testid="hero-controls">
-          <label className="sun-control">
-            <span>
-              Sonce · <strong data-testid="sun-label">{caption}</strong>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              value={sun}
-              data-testid="sun-slider"
-              aria-label="Kot sonca in čas dneva"
-              onChange={(event) => setSun(Number(event.target.value))}
-            />
-            <span className="sun-control__scale">
-              <em>Jutro</em>
-              <em>Poldne</em>
-              <em>Zlata ura</em>
-            </span>
-          </label>
-          <button
-            type="button"
-            className={`btn btn--toggle ${wireframe ? "is-on" : ""}`}
-            data-testid="wireframe-toggle"
-            aria-pressed={wireframe}
-            onClick={() => setWireframe((value) => !value)}
-          >
-            {wireframe ? "Polni parcelni sloji" : "Katastrski načrt"}
-          </button>
         </div>
       </section>
 
