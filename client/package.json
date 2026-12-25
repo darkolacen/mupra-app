@@ -3,7 +3,10 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Mupra d.o.o. — architectural blueprint and interactive 3D building massing",
+  "description": "Mupra d.o.o. — building permits, parcel clearance, and interactive cadastral 3D",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "vite",
     "start": "vite",

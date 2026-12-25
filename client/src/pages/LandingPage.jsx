@@ -4,10 +4,11 @@ import MassingCanvas from "../components/MassingCanvas.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { company, pipeline } from "../data/company.js";
 import badge from "../assets/img/aaa_2024.png";
-import houseConcept from "../assets/img/house-concept.jpg";
-import engineeringArt from "../assets/svg/pillar-engineering.svg";
+import parcelAerial from "../assets/img/parcel-aerial.jpg";
+import parcelDiligence from "../assets/svg/parcel-diligence.svg";
+import permitLayers from "../assets/svg/permit-layers.svg";
+import sitePlan from "../assets/svg/site-plan.svg";
 import computingArt from "../assets/svg/pillar-computing.svg";
-import pipelineSheet from "../assets/svg/pipeline-sheet.svg";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
 
 function sunCaption(value) {
@@ -27,12 +28,12 @@ export default function LandingPage() {
       <section className="hero" data-testid="hero">
         <MassingCanvas sun={sun} wireframe={wireframe} reducedMotion={reducedMotion} />
         <div className="hero__overlay">
-          <p className="eyebrow">Maribor · od aprila 2008</p>
+          <p className="eyebrow">Gradbena dovoljenja · parcele · Maribor</p>
           <h1>Mupra d.o.o.</h1>
           <p className="hero__lead">{company.tagline}</p>
           <div className="hero__actions">
             <a className="btn" href="#postopek">
-              Projektna dokumentacija
+              Gradbeno dovoljenje
             </a>
             <Link className="btn btn--ghost" to="/contact">
               Kontakt
@@ -67,7 +68,7 @@ export default function LandingPage() {
             aria-pressed={wireframe}
             onClick={() => setWireframe((value) => !value)}
           >
-            {wireframe ? "Polna PBR masa" : "Načrt / žični model"}
+            {wireframe ? "Polni parcelni sloji" : "Katastrski načrt"}
           </button>
         </div>
       </section>
@@ -78,9 +79,13 @@ export default function LandingPage() {
           <h2>{company.aboutTitle}</h2>
           <p>{company.about}</p>
         </Reveal>
+        <Reveal className="concept-figure">
+          <img src={parcelDiligence} alt="Preverjanje zemljiške knjige, zazidljivosti in odmikov parcele" />
+          <p>Pred nakupom preverimo zemljiško knjižno stanje, zazidljivost in možnost gradnje na parceli.</p>
+        </Reveal>
       </section>
 
-      <section className="section section--ink" id="postopek" data-testid="pipeline">
+      <section className="section section--mist" id="postopek" data-testid="pipeline">
         <Reveal className="section__intro">
           <p className="eyebrow">Gradbeni zakon · GZ</p>
           <h2>Od idejne zasnove do izvedenih del</h2>
@@ -92,7 +97,7 @@ export default function LandingPage() {
             izvedenih del (PID).
           </p>
         </Reveal>
-        <img className="pipeline-sheet" src={pipelineSheet} alt="IZP, DGD, PZI, PID" />
+        <img className="pipeline-sheet" src={permitLayers} alt="Sloji dokumentacije IZP, DGD, PZI in PID" />
         <ol className="pipeline">
           {pipeline.map((step, index) => (
             <Reveal as="li" key={step.code} className="pipeline__step">
@@ -115,7 +120,7 @@ export default function LandingPage() {
         </Reveal>
         <div className="pillars">
           <Reveal className="pillar">
-            <img src={engineeringArt} alt="Načrt in masa objekta" />
+            <img src={sitePlan} alt="Situacijski načrt parcele z odmiki in prostorskim okvirom" />
             <h3>{company.engineering.title}</h3>
             <p>{company.engineering.short}</p>
             <Link className="btn" to={company.engineering.path}>
@@ -132,12 +137,12 @@ export default function LandingPage() {
           </Reveal>
         </div>
         <Reveal className="concept-figure">
-          <img src={houseConcept} alt="Eksplodiran aksonometrični prikaz stanovanjske hiše" />
-          <p>Koncept mase: od študije prostornine do izvedbene dokumentacije.</p>
+          <img src={parcelAerial} alt="Lokacijski načrt parcele z odmiki gradbene linije" />
+          <p>Urbanistični del projekta: parcela, odmiki in pogoji, da se zasnovani objekt lahko zakonito umesti v prostor.</p>
         </Reveal>
       </section>
 
-      <section className="section section--ink" id="kontakt" data-testid="contact-section">
+      <section className="section section--mist" id="kontakt" data-testid="contact-section">
         <Reveal className="section__intro">
           <p className="eyebrow">Maribor</p>
           <h2>{company.contactTitle}</h2>

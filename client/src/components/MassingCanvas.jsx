@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import fallbackVilla from "../assets/svg/fallback-villa.svg";
+import fallbackParcel from "../assets/svg/fallback-parcel.svg";
 import { createMassingScene, detectWebGL } from "../three/createMassingScene.js";
 
 export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
@@ -41,8 +41,8 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
   if (!webgl || failed) {
     return (
       <div className="massing-fallback" data-testid="webgl-fallback">
-        <img src={fallbackVilla} alt="Arhitekturna masa vile na koordinatni mreži" />
-        <p>3D pogled ni na voljo. Prikazujemo arhitekturno risbo mase objekta.</p>
+        <img src={fallbackParcel} alt="Katastrski načrt parcele z odmiki in sloji dovoljenj" />
+        <p>3D pogled ni na voljo. Prikazujemo katastrski načrt parcele in sloje dovoljenj.</p>
       </div>
     );
   }
@@ -52,7 +52,7 @@ export default function MassingCanvas({ sun, wireframe, reducedMotion }) {
       ref={canvasRef}
       className="massing-canvas"
       data-testid="hero-canvas"
-      aria-label="Interaktivna 3D masa stanovanjske vile"
+      aria-label="Interaktivni 3D katastrski načrt parcele in slojev dovoljenj"
     />
   );
 }

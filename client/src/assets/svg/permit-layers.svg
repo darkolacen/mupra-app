@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sloji dokumentacije IZP, DGD, PZI in PID">
+  <rect width="1280" height="720" fill="#eef3f5"/>
+  <rect x="28" y="24" width="1224" height="672" fill="#fbfaf6" stroke="#2f5f78" stroke-width="1.4"/>
+  <text x="56" y="68" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="2">MUPRA · GRADBENI ZAKON</text>
+  <text x="56" y="108" fill="#1b313c" font-family="Noto Serif, serif" font-size="32">Dokumentacija za gradbeno dovoljenje</text>
+  <text x="56" y="138" fill="#5c6b76" font-family="IBM Plex Sans, sans-serif" font-size="15">IZP → DGD → PZI → PID za manj zahteven in zahteven objekt</text>
+
+  <g font-family="IBM Plex Sans, sans-serif">
+    <g transform="translate(56 168)">
+      <rect width="1168" height="112" fill="#f4f8fb" stroke="#2f5f78" stroke-width="1.2"/>
+      <rect x="0" y="0" width="168" height="112" fill="#e7f1f7"/>
+      <text x="28" y="50" fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="28">IZP</text>
+      <text x="28" y="78" fill="#2f5f78" font-size="13">Idejna zasnova</text>
+      <text x="196" y="48" fill="#1b313c" font-size="20">Idejna zasnova za pridobitev projektnih in drugih pogojev</text>
+      <text x="196" y="78" fill="#5c6b76" font-size="15">Prvi sloj: pogoji za umestitev zasnovanega objekta na parcelo</text>
+      <g fill="none" stroke="#2f5f78" stroke-width="1.2">
+        <rect x="980" y="28" width="156" height="56"/>
+        <path d="M996 68h124M1012 44h40M1064 44h56"/>
+      </g>
+    </g>
+    <g transform="translate(56 292)">
+      <rect width="1168" height="112" fill="#f4f8fb" stroke="#2f5f78" stroke-width="1.2"/>
+      <rect x="0" y="0" width="168" height="112" fill="#e7f1f7"/>
+      <text x="28" y="50" fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="28">DGD</text>
+      <text x="28" y="78" fill="#2f5f78" font-size="13">Gradbeno dovoljenje</text>
+      <text x="196" y="48" fill="#1b313c" font-size="20">Projektna dokumentacija za mnenja in gradbeno dovoljenje</text>
+      <text x="196" y="78" fill="#5c6b76" font-size="15">Drugi sloj: mnenja pristojnih organov in vloga za dovoljenje</text>
+      <g fill="none" stroke="#2f5f78" stroke-width="1.2">
+        <rect x="980" y="28" width="156" height="56"/>
+        <path d="M996 68h124M1012 44h72M1096 44h24"/>
+      </g>
+    </g>
+    <g transform="translate(56 416)">
+      <rect width="1168" height="112" fill="#f4f8fb" stroke="#2f5f78" stroke-width="1.2"/>
+      <rect x="0" y="0" width="168" height="112" fill="#e7f1f7"/>
+      <text x="28" y="50" fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="28">PZI</text>
+      <text x="28" y="78" fill="#2f5f78" font-size="13">Izvedba gradnje</text>
+      <text x="196" y="48" fill="#1b313c" font-size="20">Projektna dokumentacija za izvedbo gradnje</text>
+      <text x="196" y="78" fill="#5c6b76" font-size="15">Tretji sloj: podrobni načrti za izvedbo po izdanem dovoljenju</text>
+      <g fill="none" stroke="#2f5f78" stroke-width="1.2">
+        <rect x="980" y="28" width="156" height="56"/>
+        <path d="M996 68h124M1012 44h48M1072 44h48"/>
+      </g>
+    </g>
+    <g transform="translate(56 540)">
+      <rect width="1168" height="112" fill="#f4f8fb" stroke="#2f5f78" stroke-width="1.2"/>
+      <rect x="0" y="0" width="168" height="112" fill="#e7f1f7"/>
+      <text x="28" y="50" fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="28">PID</text>
+      <text x="28" y="78" fill="#2f5f78" font-size="13">Izvedena dela</text>
+      <text x="196" y="48" fill="#1b313c" font-size="20">Projektna dokumentacija izvedenih del</text>
+      <text x="196" y="78" fill="#5c6b76" font-size="15">Četrti sloj: stanje po gradnji za uporabo in evidenco</text>
+      <g fill="none" stroke="#2f5f78" stroke-width="1.2">
+        <rect x="980" y="28" width="156" height="56"/>
+        <path d="M996 68h124M1012 44h88"/>
+      </g>
+    </g>
+  </g>
+</svg>
