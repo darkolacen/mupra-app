@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { company, team } from "../content/company.js";
-import street from "../assets/img/mupra-maribor-street.jpg";
+import mariborPlot from "../assets/img/mupra-maribor-plot.jpg";
 import aaa from "../assets/img/aaa_2024.png";
 
 export default function ContactPage() {
@@ -67,7 +67,10 @@ export default function ContactPage() {
           </div>
         </div>
         <figure className="wide-photo">
-          <img src={street} alt="Stanovanjska ulica v Mariboru v dnevni svetlobi" />
+          <img
+            src={mariborPlot}
+            alt="Zakoličena parcela ob stanovanjski ulici v Mariboru"
+          />
         </figure>
       </section>
     </>

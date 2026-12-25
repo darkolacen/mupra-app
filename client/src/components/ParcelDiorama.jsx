@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { hotspots } from "../content/company.js";
-import fallbackImage from "../assets/img/mupra-diorama-fallback.jpg";
+import fallbackImage from "../assets/img/mupra-diorama-fallback.svg";
 import { createDiorama, webglAvailable } from "../diorama/createDiorama.js";
 
 function formatHour(hour) {
@@ -70,12 +70,13 @@ export default function ParcelDiorama() {
   return (
     <section className="diorama-shell" aria-labelledby="diorama-title">
       <div className="diorama-copy">
-        <p className="eyebrow">Parcela v dnevni svetlobi</p>
-        <h2 id="diorama-title">Izometrični model zemljišča in hiše</h2>
+        <p className="eyebrow">Parcela, odmiki in dovoljenje</p>
+        <h2 id="diorama-title">Zakoličena parcela in pripravljenost za gradnjo</h2>
         <p>
-          Zavrtite parcelo, premaknite sončno pot in spremljajte, kako sence
-          potujejo čez fasado, teraso in meje zemljišča. Točke na modelu
-          povezujejo gradbeni inženiring z digitalno podporo.
+          Zavrtite parcelo in preverite mejo zemljišča, odmike, ureditveni ovoj
+          in umestitev že zasnovanega objekta. Sončna pot ostaja svetla in
+          umirjena, točke na modelu pa vodijo do zemljiške preverbe, dokumentacije
+          in gradbenega dovoljenja.
         </p>
       </div>
 
@@ -84,9 +85,9 @@ export default function ParcelDiorama() {
           <div className="diorama-fallback">
             <img
               src={fallbackImage}
-              alt="Izometrični prikaz slovenske parcele z moderno hišo"
+              alt="Zakoličena parcela z mejo, odmiki in ureditvenim ovojem"
             />
-            <p>3D pogled ni na voljo. Prikazujemo arhitekturno ilustracijo parcele.</p>
+            <p>3D pogled ni na voljo. Prikazujemo shemo parcele, odmikov in dovoljenja.</p>
           </div>
         ) : (
           <div className="diorama-canvas" ref={mountRef} />
@@ -136,7 +137,7 @@ export default function ParcelDiorama() {
         <div className="sun-scale" aria-hidden="true">
           <span>06:00</span>
           <span>Poldne</span>
-          <span>Zlata ura</span>
+          <span>Popoldne</span>
           <span>20:00</span>
         </div>
         {!reducedMotion && (
@@ -149,6 +150,13 @@ export default function ParcelDiorama() {
           </button>
         )}
       </div>
+
+      <ul className="diorama-legend">
+        <li><span className="legend-boundary" /> Meja parcele</li>
+        <li><span className="legend-setback" /> Odmik</li>
+        <li><span className="legend-envelope" /> Ureditveni ovoj</li>
+        <li><span className="legend-ready" /> Pripravljenost za GD</li>
+      </ul>
 
       {activeHotspot && (
         <aside className="hotspot-card">

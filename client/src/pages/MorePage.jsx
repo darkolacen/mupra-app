@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
 import data from "../assets/data.js";
-import { company } from "../content/company.js";
-import desk from "../assets/img/mupra-engineering-desk.jpg";
-import studio from "../assets/img/mupra-studio-office.jpg";
+import { company, permittingLead } from "../content/company.js";
 import survey from "../assets/img/mupra-parcel-survey.jpg";
+import sitePlan from "../assets/img/mupra-site-plan.jpg";
+import permitDiagram from "../assets/img/mupra-permit-diagram.svg";
+import smbIt from "../assets/img/mupra-smb-it.jpg";
 
 export default function MorePage() {
   const { page } = useParams();
@@ -29,24 +30,33 @@ export default function MorePage() {
   return (
     <>
       <section className="page-hero wrap">
-        <p className="eyebrow">{isEngineering ? "Gradbeništvo" : "Informacijska podpora"}</p>
+        <p className="eyebrow">
+          {isEngineering ? "Dovoljenja in umestitev v prostor" : "Informacijska podpora"}
+        </p>
         <h1>{isEngineering ? company.engineeringTitle : company.computingTitle}</h1>
         <p className="lede">
           {isEngineering ? company.engineeringLong : company.computingLong}
         </p>
+        {isEngineering && <p className="lede">{permittingLead}</p>}
       </section>
       <section className="wrap section split">
         <figure className="side-photo">
           <img
-            src={isEngineering ? survey : studio}
+            src={isEngineering ? survey : smbIt}
             alt={
               isEngineering
-                ? "Zakoličena parcela pred projektiranjem"
-                : "Studio za računalniško podporo"
+                ? "Zakoličena parcela pred pridobitvijo dovoljenj"
+                : "Informacijska podpora za mala in srednja podjetja"
             }
           />
           {isEngineering && (
-            <img src={desk} alt="Projektna dokumentacija na mizi" />
+            <>
+              <img src={sitePlan} alt="Prostorski načrt z namensko rabo" />
+              <img
+                src={permitDiagram}
+                alt="Dokumentacija IZP, DGD, mnenja, PZI in PID"
+              />
+            </>
           )}
         </figure>
         <div className="article-stack">

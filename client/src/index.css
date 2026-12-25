@@ -236,7 +236,7 @@ h2 {
   min-height: 520px;
   border-radius: 22px;
   overflow: visible;
-  background: #cfe0ea;
+  background: #e4eef3;
 }
 
 .diorama-canvas,
@@ -323,6 +323,51 @@ h2 {
   justify-content: space-between;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+.diorama-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.1rem;
+  list-style: none;
+  padding: 0.9rem 0 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.diorama-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.diorama-legend span {
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.legend-boundary {
+  background: #f7f1e6;
+  box-shadow: 0 0 0 1px #cfc3b0;
+}
+
+.legend-setback {
+  background: var(--terracotta);
+}
+
+.legend-envelope {
+  background: var(--sage);
+}
+
+.legend-ready {
+  background: var(--sage-deep);
+}
+
+.contact-photo {
+  margin: 0 0 1.2rem;
 }
 
 .hotspot-card {

@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import ParcelDiorama from "../components/ParcelDiorama.jsx";
-import { company } from "../content/company.js";
+import { company, permittingLead } from "../content/company.js";
 import aaa from "../assets/img/aaa_2024.png";
-import houseDay from "../assets/img/mupra-house-daylight.jpg";
-import houseGold from "../assets/img/mupra-house-golden.jpg";
-import facade from "../assets/img/mupra-facade-detail.jpg";
-import desk from "../assets/img/mupra-engineering-desk.jpg";
-import studio from "../assets/img/mupra-studio-office.jpg";
+import heroParcel from "../assets/img/mupra-hero-parcel.jpg";
 import survey from "../assets/img/mupra-parcel-survey.jpg";
+import surveyDesk from "../assets/img/mupra-survey-desk.jpg";
+import sitePlan from "../assets/img/mupra-site-plan.jpg";
+import permitDiagram from "../assets/img/mupra-permit-diagram.svg";
+import smbIt from "../assets/img/mupra-smb-it.jpg";
+import mariborPlot from "../assets/img/mupra-maribor-plot.jpg";
 
 export default function LandingPage() {
   return (
@@ -17,6 +18,7 @@ export default function LandingPage() {
           <p className="eyebrow">Maribor · ustanovljeno {company.founded}</p>
           <h1>{company.name}</h1>
           <p className="lede">{company.tagline}</p>
+          <p className="lede">{permittingLead}</p>
           <div className="hero-actions">
             <Link className="btn" to="/more-page/inziniring">
               Gradbeni inženiring
@@ -27,7 +29,10 @@ export default function LandingPage() {
           </div>
         </div>
         <figure className="hero-photo">
-          <img src={houseDay} alt="Sodobna slovenska hiša z leseno fasado v dnevni svetlobi" />
+          <img
+            src={heroParcel}
+            alt="Zakoličena parcela s količki za preverbo zemljišča pred gradbenim dovoljenjem"
+          />
         </figure>
       </section>
 
@@ -42,20 +47,23 @@ export default function LandingPage() {
         </div>
         <p className="lede narrow">{company.vision}</p>
         <div className="photo-row">
-          <img src={survey} alt="Zakoličena gradbena parcela" />
-          <img src={facade} alt="Detajl lesene fasade in zasteklitve" />
-          <img src={houseGold} alt="Hiša v zlati uri z dolgimi sencami" />
+          <img src={survey} alt="Zakoličena parcela s količki in zastavicami" />
+          <img src={surveyDesk} alt="Geodetski pripomočki in skica parcelne meje" />
+          <img src={sitePlan} alt="Prostorski načrt z namensko rabo in odmiki" />
         </div>
       </section>
 
       <section className="wrap section" id="storitve">
         <div className="section-head">
           <p className="eyebrow">Storitve</p>
-          <h2>Dva stebra podjetja</h2>
+          <h2>Dovoljenja, umestitev v prostor in digitalna podpora</h2>
         </div>
         <div className="service-grid">
           <article className="service-card">
-            <img src={desk} alt="Projektna dokumentacija in 3D zasnova objekta" />
+            <img
+              src={permitDiagram}
+              alt="Pregled parcelnih odmikov in dokumentacije IZP, DGD, PZI in PID"
+            />
             <h3>{company.engineeringTitle}</h3>
             <p>{company.engineeringShort}</p>
             <Link className="btn" to="/more-page/inziniring">
@@ -63,7 +71,7 @@ export default function LandingPage() {
             </Link>
           </article>
           <article className="service-card">
-            <img src={studio} alt="Svetel studio za projektiranje in programsko podporo" />
+            <img src={smbIt} alt="Pisarniška informacijska podpora za mala in srednja podjetja" />
             <h3>{company.computingTitle}</h3>
             <p>{company.computingShort}</p>
             <Link className="btn" to="/more-page/racunalnistvo">
@@ -78,6 +86,12 @@ export default function LandingPage() {
           <p className="eyebrow">Kontakt in informacije</p>
           <h2>Maribor</h2>
         </div>
+        <figure className="wide-photo contact-photo">
+          <img
+            src={mariborPlot}
+            alt="Nezazidana parcela ob stanovanjski ulici v Mariboru"
+          />
+        </figure>
         <div className="contact-grid">
           <article className="info-card">
             <h3>{company.legalName}</h3>

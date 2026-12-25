@@ -2,9 +2,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 const HOTSPOT_ANCHORS = {
-  zemljisce: new THREE.Vector3(-4.55, 0.55, 3.85),
-  projektiranje: new THREE.Vector3(0.15, 3.55, 0.1),
-  dovoljenje: new THREE.Vector3(0.35, 1.55, 1.95),
+  zemljisce: new THREE.Vector3(-5.15, 0.7, 4.25),
+  projektiranje: new THREE.Vector3(0.1, 2.55, 0.05),
+  dovoljenje: new THREE.Vector3(4.55, 0.85, 3.55),
   digitalno: new THREE.Vector3(3.35, 1.05, 2.55),
 };
 
@@ -20,24 +20,6 @@ function canvasTexture(draw, size = 256) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   return texture;
-}
-
-function timberTexture() {
-  return canvasTexture((ctx, size) => {
-    ctx.fillStyle = "#c4a06a";
-    ctx.fillRect(0, 0, size, size);
-    for (let x = 0; x < size; x += 18) {
-      ctx.fillStyle = x % 36 === 0 ? "#b58b55" : "#d2b07a";
-      ctx.fillRect(x, 0, 16, size);
-      ctx.fillStyle = "rgba(78, 48, 22, 0.18)";
-      ctx.fillRect(x + 16, 0, 2, size);
-      ctx.strokeStyle = "rgba(90, 58, 28, 0.12)";
-      ctx.beginPath();
-      ctx.moveTo(x + 4, 0);
-      ctx.bezierCurveTo(x + 8, size * 0.3, x + 3, size * 0.7, x + 7, size);
-      ctx.stroke();
-    }
-  });
 }
 
 function seamRoofTexture() {
@@ -83,19 +65,6 @@ function limestoneTexture() {
         Math.PI * 2
       );
       ctx.fill();
-    }
-  });
-}
-
-function deckTexture() {
-  return canvasTexture((ctx, size) => {
-    ctx.fillStyle = "#c9a36e";
-    ctx.fillRect(0, 0, size, size);
-    for (let y = 0; y < size; y += 20) {
-      ctx.fillStyle = y % 40 === 0 ? "#b89058" : "#d4b07c";
-      ctx.fillRect(0, y, size, 18);
-      ctx.fillStyle = "rgba(70, 42, 18, 0.2)";
-      ctx.fillRect(0, y + 18, size, 2);
     }
   });
 }
@@ -187,33 +156,28 @@ function makeElevationMarker(x, z, label) {
 
 function makeHouse() {
   const house = new THREE.Group();
-  const timber = timberTexture();
-  timber.repeat.set(3.2, 1.6);
   const roofMap = seamRoofTexture();
-  roofMap.repeat.set(4, 3);
-  const deck = deckTexture();
-  deck.repeat.set(3, 2);
+  roofMap.repeat.set(3, 2);
 
   const plinth = new THREE.Mesh(
-    new THREE.BoxGeometry(4.5, 0.28, 3.5),
+    new THREE.BoxGeometry(3.7, 0.18, 2.8),
     new THREE.MeshStandardMaterial({
       map: limestoneTexture(),
-      color: 0xe8dcc8,
-      roughness: 0.85,
+      color: 0xefe4d2,
+      roughness: 0.9,
     })
   );
-  plinth.position.y = 0.14;
+  plinth.position.y = 0.16;
   house.add(plinth);
 
   const walls = new THREE.Mesh(
-    new THREE.BoxGeometry(4.2, 2.15, 3.15),
+    new THREE.BoxGeometry(3.45, 1.7, 2.55),
     new THREE.MeshStandardMaterial({
-      map: timber,
-      color: 0xe2c08a,
-      roughness: 0.68,
+      color: 0xf3eadc,
+      roughness: 0.82,
     })
   );
-  walls.position.y = 1.35;
+  walls.position.y = 1.1;
   house.add(walls);
 
   const glassMat = new THREE.MeshPhysicalMaterial({
@@ -243,83 +207,45 @@ function makeHouse() {
     house.add(frame, glass);
   };
 
-  addWindow(1.35, 1.15, -0.85, 1.4, 1.6);
-  addWindow(0.85, 0.7, 1.15, 1.55, 1.6);
-  addWindow(1.1, 1.05, 2.12, 1.4, 0.15, Math.PI / 2);
-  addWindow(0.7, 0.7, -2.12, 1.5, -0.4, -Math.PI / 2);
+  addWindow(1.05, 0.85, -0.7, 1.15, 1.3);
+  addWindow(0.7, 0.55, 0.85, 1.2, 1.3);
+  addWindow(0.85, 0.8, 1.74, 1.15, 0.1, Math.PI / 2);
 
   const door = new THREE.Mesh(
-    new THREE.BoxGeometry(0.72, 1.35, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0x6a4330, roughness: 0.6 })
+    new THREE.BoxGeometry(0.58, 1.1, 0.06),
+    new THREE.MeshStandardMaterial({ color: 0x6a5644, roughness: 0.7 })
   );
-  door.position.set(0.28, 0.96, 1.6);
+  door.position.set(0.18, 0.78, 1.3);
   house.add(door);
 
   const roofShape = new THREE.Shape();
-  roofShape.moveTo(-2.45, 0);
-  roofShape.lineTo(0, 1.45);
-  roofShape.lineTo(2.45, 0);
+  roofShape.moveTo(-1.95, 0);
+  roofShape.lineTo(0, 0.95);
+  roofShape.lineTo(1.95, 0);
   roofShape.closePath();
   const roofGeom = new THREE.ExtrudeGeometry(roofShape, {
-    depth: 3.7,
+    depth: 2.9,
     bevelEnabled: false,
   });
-  roofGeom.translate(0, 0, -1.85);
+  roofGeom.translate(0, 0, -1.45);
   const roof = new THREE.Mesh(
     roofGeom,
     new THREE.MeshStandardMaterial({
       map: roofMap,
-      color: 0xa3aaa0,
-      roughness: 0.38,
-      metalness: 0.42,
+      color: 0xb7beb4,
+      roughness: 0.55,
+      metalness: 0.18,
     })
   );
-  roof.position.y = 2.42;
+  roof.position.y = 1.95;
   house.add(roof);
 
-  const seamMat = new THREE.MeshStandardMaterial({
-    color: 0x5a6159,
-    metalness: 0.5,
-    roughness: 0.32,
-  });
-  for (let i = -7; i <= 7; i += 1) {
-    const z = i * 0.24;
-    const left = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.03, 0.035), seamMat);
-    left.position.set(-1.15, 3.18, z);
-    left.rotation.z = Math.atan2(1.45, 2.45);
-    const right = left.clone();
-    right.position.x = 1.15;
-    right.rotation.z = -Math.atan2(1.45, 2.45);
-    house.add(left, right);
-  }
-
-  const chimney = new THREE.Mesh(
-    new THREE.BoxGeometry(0.32, 0.7, 0.32),
-    new THREE.MeshStandardMaterial({ color: 0xc9b49a, roughness: 0.8 })
-  );
-  chimney.position.set(-1.15, 3.55, -0.7);
-  house.add(chimney);
-
   const ridge = new THREE.Mesh(
-    new THREE.BoxGeometry(0.08, 0.08, 3.75),
-    new THREE.MeshStandardMaterial({ color: 0x4e554d, metalness: 0.4, roughness: 0.4 })
+    new THREE.BoxGeometry(0.06, 0.06, 2.95),
+    new THREE.MeshStandardMaterial({ color: 0x6d756c, roughness: 0.5 })
   );
-  ridge.position.set(0, 3.9, 0);
+  ridge.position.set(0, 2.92, 0);
   house.add(ridge);
-
-  const terrace = new THREE.Mesh(
-    new THREE.BoxGeometry(4.6, 0.12, 1.7),
-    new THREE.MeshStandardMaterial({ map: deck, roughness: 0.7 })
-  );
-  terrace.position.set(0.1, 0.2, 2.45);
-  house.add(terrace);
-
-  const step = new THREE.Mesh(
-    new THREE.BoxGeometry(1.2, 0.1, 0.4),
-    new THREE.MeshStandardMaterial({ map: limestoneTexture(), roughness: 0.8 })
-  );
-  step.position.set(0.28, 0.08, 3.4);
-  house.add(step);
 
   enableShadows(house);
   return house;
@@ -375,39 +301,80 @@ function makeParcel() {
   lawn.receiveShadow = true;
   parcel.add(lawn);
 
-  const boundaryMat = new THREE.LineBasicMaterial({ color: 0xf4efe6 });
-  const y = 0.12;
-  const pts = [
-    new THREE.Vector3(-5.2, y, -4.3),
-    new THREE.Vector3(5.2, y, -4.3),
-    new THREE.Vector3(5.2, y, 4.3),
-    new THREE.Vector3(-5.2, y, 4.3),
-    new THREE.Vector3(-5.2, y, -4.3),
-  ];
-  parcel.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), boundaryMat));
+  const y = 0.14;
+  addBoundaryLoop(parcel, 5.2, 4.3, y, 0xf7f1e6, 0.1);
+  addBoundaryLoop(parcel, 4.35, 3.5, y + 0.01, 0xc4654a, 0.06);
+  addBoundaryLoop(parcel, 3.55, 2.75, y + 0.015, 0x3d5344, 0.045);
 
-  const dashMat = new THREE.LineDashedMaterial({
-    color: 0xc4654a,
-    dashSize: 0.28,
-    gapSize: 0.16,
-  });
-  const inner = [
-    new THREE.Vector3(-4.7, y + 0.01, -3.85),
-    new THREE.Vector3(4.7, y + 0.01, -3.85),
-    new THREE.Vector3(4.7, y + 0.01, 3.85),
-    new THREE.Vector3(-4.7, y + 0.01, 3.85),
-    new THREE.Vector3(-4.7, y + 0.01, -3.85),
-  ];
-  const dashed = new THREE.Line(new THREE.BufferGeometry().setFromPoints(inner), dashMat);
-  dashed.computeLineDistances();
-  parcel.add(dashed);
+  const envelope = new THREE.Mesh(
+    new THREE.BoxGeometry(7.1, 0.02, 5.5),
+    new THREE.MeshStandardMaterial({
+      color: 0xd7e4c8,
+      roughness: 1,
+      transparent: true,
+      opacity: 0.55,
+    })
+  );
+  envelope.position.y = 0.12;
+  envelope.receiveShadow = true;
+  parcel.add(envelope);
 
   parcel.add(makeElevationMarker(-5.2, -4.3, "+0.00"));
   parcel.add(makeElevationMarker(5.2, -4.3, "+0.12"));
   parcel.add(makeElevationMarker(5.2, 4.3, "+0.08"));
   parcel.add(makeElevationMarker(-5.2, 4.3, "+0.04"));
+  parcel.add(makePermitMarker(4.55, 3.55));
 
   return parcel;
+}
+
+function addBoundaryLoop(group, halfW, halfD, y, color, thickness) {
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+  const edges = [
+    [0, -halfD, halfW * 2, thickness],
+    [0, halfD, halfW * 2, thickness],
+    [-halfW, 0, thickness, halfD * 2],
+    [halfW, 0, thickness, halfD * 2],
+  ];
+  edges.forEach(([x, z, w, d]) => {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, d), mat);
+    strip.position.set(x, y, z);
+    strip.receiveShadow = true;
+    group.add(strip);
+  });
+}
+
+function makePermitMarker(x, z) {
+  const group = new THREE.Group();
+  const post = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.04, 0.7, 8),
+    new THREE.MeshStandardMaterial({ color: 0x3d5344, roughness: 0.6 })
+  );
+  post.position.y = 0.4;
+  const board = new THREE.Mesh(
+    new THREE.BoxGeometry(0.72, 0.42, 0.04),
+    new THREE.MeshStandardMaterial({ color: 0xf7f1e6, roughness: 0.7 })
+  );
+  board.position.set(0, 0.82, 0);
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#3d5344";
+  ctx.fillRect(0, 0, 128, 64);
+  ctx.fillStyle = "#f7f1e6";
+  ctx.font = "700 28px Outfit, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("GD", 64, 42);
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.66, 0.34),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas) })
+  );
+  label.position.set(0, 0.82, 0.03);
+  group.add(post, board, label);
+  group.position.set(x, 0.1, z);
+  enableShadows(group);
+  return group;
 }
 
 function makeDigitalKiosk() {
@@ -452,11 +419,9 @@ function hourToSun(hour) {
 }
 
 function skyColor(hour) {
-  if (hour < 8) return new THREE.Color("#f0c9a0");
-  if (hour < 11) return new THREE.Color("#dce8ef");
-  if (hour < 16) return new THREE.Color("#cfe0ea");
-  if (hour < 18.5) return new THREE.Color("#f0c089");
-  return new THREE.Color("#e39a6a");
+  if (hour < 8) return new THREE.Color("#e7eef1");
+  if (hour < 17) return new THREE.Color("#e4eef3");
+  return new THREE.Color("#e8ebe4");
 }
 
 export function webglAvailable() {
@@ -485,7 +450,7 @@ export function createDiorama(container, { reducedMotion = false, onHotspots } =
   renderer.setSize(width, height);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
+  renderer.toneMappingExposure = 1.28;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.setAttribute("data-diorama", "true");
@@ -494,7 +459,7 @@ export function createDiorama(container, { reducedMotion = false, onHotspots } =
 
   const scene = new THREE.Scene();
   scene.background = skyColor(11);
-  scene.fog = new THREE.Fog(scene.background, 28, 48);
+  scene.fog = new THREE.Fog(scene.background, 36, 62);
 
   const aspect = width / height;
   const frustum = 6.35;
@@ -520,10 +485,10 @@ export function createDiorama(container, { reducedMotion = false, onHotspots } =
   controls.target.set(0, 0.5, 0);
   controls.update();
 
-  const hemi = new THREE.HemisphereLight(0xfff6ea, 0x8aa06e, 0.95);
+  const hemi = new THREE.HemisphereLight(0xfffaf2, 0xb7c7a4, 1.25);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xfff1d6, 2.55);
+  const sun = new THREE.DirectionalLight(0xfff8ee, 1.45);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.near = 1;
@@ -540,12 +505,10 @@ export function createDiorama(container, { reducedMotion = false, onHotspots } =
   scene.add(makeParcel());
   scene.add(makeHouse());
   scene.add(makeDigitalKiosk());
-  scene.add(makePine(-3.8, -2.6, 1.05));
-  scene.add(makePine(-4.3, 1.4, 0.9));
-  scene.add(makePine(4.1, -2.8, 1.15));
-  scene.add(makeCypress(3.9, 1.1, 1));
-  scene.add(makeCypress(-2.6, 3.2, 0.92));
-  scene.add(makeCypress(2.4, -3.4, 0.85));
+  scene.add(makePine(-6.3, -5.2, 0.72));
+  scene.add(makePine(6.4, -5.1, 0.68));
+  scene.add(makeCypress(-6.4, 5.15, 0.7));
+  scene.add(makeCypress(6.35, 5.05, 0.66));
 
   let hour = 11;
   let frame = 0;
@@ -558,9 +521,9 @@ export function createDiorama(container, { reducedMotion = false, onHotspots } =
     sun.position.copy(sunState.position);
     sun.target.position.set(0, 0, 0);
     const warm = sunState.warmth;
-    sun.color.setHSL(0.11, 0.35 + warm * 0.25, 0.78 - Math.abs(warm - 0.5) * 0.08);
-    sun.intensity = 1.85 + Math.sin(warm * Math.PI) * 1.2;
-    hemi.intensity = 0.72 + Math.sin(warm * Math.PI) * 0.3;
+    sun.color.setHSL(0.12, 0.12 + warm * 0.08, 0.9);
+    sun.intensity = 1.25 + Math.sin(warm * Math.PI) * 0.35;
+    hemi.intensity = 1.15 + Math.sin(warm * Math.PI) * 0.12;
     scene.background = skyColor(hour);
     scene.fog.color.copy(scene.background);
   }

@@ -66,33 +66,36 @@ export const team = [
   },
 ];
 
+export const permittingLead =
+  "Ko je objekt zasnovan, poskrbimo za tisto, kar sledi: preverbo zemljišča, urbanistične pogoje, mnenja in dokumentacijo, da se projekt lahko zakonito umesti v prostor in pridobi gradbeno dovoljenje.";
+
 export const hotspots = [
   {
     id: "zemljisce",
     label: "Zemljišče & GZ",
     to: "/more-page/inziniring",
     summary:
-      "Pred nakupom preverimo zazidljivost, zemljiško knjigo in pogoje Gradbenega zakona.",
+      "Pred nakupom in pred vlogo preverimo zazidljivost, zemljiško knjigo in pogoje Gradbenega zakona.",
   },
   {
     id: "projektiranje",
-    label: "Projektiranje IZP-PID",
+    label: "Dokumentacija IZP–PID",
     to: "/more-page/inziniring",
     summary:
-      "Od idejne zasnove do projekta izvedenih del: IZP, DGD, PZI in PID.",
+      "Uredimo regulativno dokumentacijo za že zasnovan objekt: IZP, DGD, PZI in PID.",
   },
   {
     id: "dovoljenje",
     label: "Gradbeno dovoljenje",
     to: "/more-page/inziniring",
     summary:
-      "Vloga, mnenja mnenjedajalcev in dokazilo o pravici graditi.",
+      "Vloga, mnenja mnenjedajalcev, odmiki in dokazilo o pravici graditi.",
   },
   {
     id: "digitalno",
     label: "Digitalna podpora",
     to: "/more-page/racunalnistvo",
     summary:
-      "Informacijska podpora, ki poveže projektno dokumentacijo, evidence in delo s strankami.",
+      "Informacijska podpora za mala in srednja podjetja: evidence, dokumenti in delo s strankami.",
   },
 ];

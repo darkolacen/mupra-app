@@ -1,4 +1,4 @@
-import studio from "../assets/img/mupra-studio-office.jpg";
+import smbIt from "../assets/img/mupra-smb-it.jpg";
 
 export default function EmploymentPage() {
   return (
@@ -9,7 +9,7 @@ export default function EmploymentPage() {
       </section>
       <section className="wrap section split">
         <figure className="side-photo">
-          <img src={studio} alt="Delovno okolje v Mupri" />
+          <img src={smbIt} alt="Pisarniško delovno okolje v Mupri" />
         </figure>
         <div className="employment-copy">
           <h3>Pogoji zaposlitve:</h3>
