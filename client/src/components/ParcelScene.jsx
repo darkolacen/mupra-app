@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import pavilionHero from "../assets/img/pavilion-hero.jpg";
+import parcelFallback from "../assets/img/parcel-fallback.jpg";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
-import { createPavilionScene, detectWebGL } from "../three/createPavilionScene.js";
+import { createParcelScene, detectWebGL } from "../three/createParcelScene.js";
 
-export default function PavilionScene() {
+export default function ParcelScene() {
   const canvasRef = useRef(null);
-  const sceneRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const [fallback, setFallback] = useState(false);
 
@@ -17,8 +16,7 @@ export default function PavilionScene() {
 
     let scene;
     try {
-      scene = createPavilionScene(canvasRef.current, { reducedMotion });
-      sceneRef.current = scene;
+      scene = createParcelScene(canvasRef.current, { reducedMotion });
     } catch {
       setFallback(true);
       return undefined;
@@ -35,27 +33,39 @@ export default function PavilionScene() {
     return () => {
       window.removeEventListener("pointermove", onMove);
       scene.dispose();
-      sceneRef.current = null;
     };
   }, [reducedMotion]);
 
   if (fallback) {
     return (
-      <div className="pavilion-fallback" data-testid="pavilion-fallback">
-        <img src={pavilionHero} alt="Stekleni in betonski paviljon z volumetrično svetlobo" />
-        <div className="pavilion-fallback-light" />
+      <div className="parcel-fallback" data-testid="parcel-fallback">
+        <img src={parcelFallback} alt="Topografski prikaz parcele z mejami in odmiki" />
       </div>
     );
   }
 
   return (
-    <div className="pavilion-stage" data-testid="pavilion-stage">
+    <div className="parcel-stage" data-testid="parcel-stage">
       <canvas
         ref={canvasRef}
-        className="pavilion-canvas"
-        data-testid="pavilion-canvas"
-        aria-label="Tridimenzionalni arhitekturni paviljon z dinamično osvetlitvijo"
+        className="parcel-canvas"
+        data-testid="parcel-canvas"
+        aria-label="Tridimenzionalni katastrski prikaz parcele, odmikov in mejnikov dovoljenja"
       />
+      <ul className="parcel-legend">
+        <li>
+          <span className="legend-swatch boundary" /> Parcelna meja
+        </li>
+        <li>
+          <span className="legend-swatch setback" /> Odmik / zazidljivost
+        </li>
+        <li>
+          <span className="legend-swatch review" /> V pregledu
+        </li>
+        <li>
+          <span className="legend-swatch approved" /> Odobreno
+        </li>
+      </ul>
     </div>
   );
 }

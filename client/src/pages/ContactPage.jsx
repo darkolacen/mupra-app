@@ -1,6 +1,6 @@
 import { useState } from "react";
 import aaaBadge from "../assets/img/aaa_2024.png";
-import mariborDusk from "../assets/img/maribor-dusk.jpg";
+import mariborDay from "../assets/img/maribor-day.jpg";
 import TiltCard from "../components/TiltCard.jsx";
 import { company, heroLead, team } from "../content.js";
 
@@ -74,7 +74,7 @@ export default function ContactPage() {
               <p>{person.office}</p>
             </TiltCard>
             <figure className="city-figure">
-              <img src={mariborDusk} alt="Večerni Maribor" />
+              <img src={mariborDay} alt="Maribor ob reki Dravi" />
             </figure>
           </div>
         </div>

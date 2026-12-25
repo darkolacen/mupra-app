@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import aaaBadge from "../assets/img/aaa_2024.png";
-import concreteGlass from "../assets/img/concrete-glass.jpg";
-import draftingTable from "../assets/img/drafting-table.jpg";
-import mariborDusk from "../assets/img/maribor-dusk.jpg";
-import studioInterior from "../assets/img/studio-interior.jpg";
-import PavilionScene from "../components/PavilionScene.jsx";
+import mariborDay from "../assets/img/maribor-day.jpg";
+import parcelAerial from "../assets/img/parcel-aerial.jpg";
+import siteSurvey from "../assets/img/site-survey.jpg";
+import zoningMap from "../assets/img/zoning-map.jpg";
+import ParcelScene from "../components/ParcelScene.jsx";
 import PermitExplorer from "../components/PermitExplorer.jsx";
 import TiltCard from "../components/TiltCard.jsx";
 import {
@@ -25,7 +25,7 @@ export default function HomePage() {
           <h1>{company.name}</h1>
           <p className="hero-lead">{heroLead}</p>
           <div className="hero-actions">
-            <Link className="btn btn-brass" to="/more-page/inziniring">
+            <Link className="btn btn-primary" to="/more-page/inziniring">
               Gradbeni inžiniring
             </Link>
             <Link className="btn btn-ghost" to="/contact">
@@ -33,24 +33,24 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <PavilionScene />
+        <ParcelScene />
       </section>
 
       <section className="section about-section">
         <div className="section-heading">
-          <p className="eyebrow">Studio</p>
+          <p className="eyebrow">O podjetju</p>
           <h2>{aboutTitle}</h2>
           <p>{aboutBody}</p>
         </div>
         <div className="image-rail">
           <figure>
-            <img src={concreteGlass} alt="Beton in steklo z jantarno robno svetlobo" />
+            <img src={parcelAerial} alt="Zračni posnetek zazidljive parcele z mejami" />
           </figure>
           <figure>
-            <img src={studioInterior} alt="Projektantski studio z risbami in večerno svetlobo" />
+            <img src={zoningMap} alt="Urbanistični načrt in katastrske parcele" />
           </figure>
           <figure>
-            <img src={draftingTable} alt="Arhitekturne risbe, merilo in stekleni model" />
+            <img src={siteSurvey} alt="Geodetska izmera zemljišča na terenu" />
           </figure>
         </div>
       </section>
@@ -94,7 +94,7 @@ export default function HomePage() {
                 <a href={`mailto:${company.email}`}>{company.email}</a>
               </p>
               <p>{company.office}</p>
-              <Link className="btn btn-brass" to="/contact">
+              <Link className="btn btn-primary" to="/contact">
                 Več
               </Link>
             </TiltCard>
@@ -119,7 +119,7 @@ export default function HomePage() {
               <p>AAA 2024 · Platinasta odličnost</p>
             </TiltCard>
             <figure className="city-figure">
-              <img src={mariborDusk} alt="Večerni Maribor ob reki" />
+              <img src={mariborDay} alt="Maribor ob reki Dravi" />
             </figure>
           </div>
         </div>

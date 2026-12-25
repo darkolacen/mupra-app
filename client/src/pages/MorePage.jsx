@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import data from "../assets/data.js";
-import draftingTable from "../assets/img/drafting-table.jpg";
-import studioInterior from "../assets/img/studio-interior.jpg";
+import permitPlans from "../assets/img/permit-plans.jpg";
+import smbOffice from "../assets/img/smb-office.jpg";
 import PermitExplorer from "../components/PermitExplorer.jsx";
 import TiltCard from "../components/TiltCard.jsx";
 import { computing, engineering } from "../content.js";
@@ -32,7 +32,7 @@ export default function MorePage() {
         </section>
         <section className="section split-section">
           <figure className="page-figure">
-            <img src={studioInterior} alt="Informacijska podpora in projektantsko delo" />
+            <img src={smbOffice} alt="Informacijska podpora za mala in srednja podjetja" />
           </figure>
           <div className="article-stack">
             {computingArticles.map((article) => (
@@ -56,7 +56,7 @@ export default function MorePage() {
       </section>
       <section className="section">
         <figure className="page-figure wide">
-          <img src={draftingTable} alt="Projektna dokumentacija in arhitekturni model" />
+          <img src={permitPlans} alt="Projektna dokumentacija in situacijski načrt parcele" />
         </figure>
       </section>
       <PermitExplorer />

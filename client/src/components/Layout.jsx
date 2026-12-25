@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import CursorLight from "./CursorLight.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
 
@@ -16,7 +15,6 @@ export default function Layout({ children }) {
       <a className="skip-link" href="#vsebina">
         Preskoči na vsebino
       </a>
-      <CursorLight />
       <Header />
       <main id="vsebina">{children}</main>
       <Footer />
