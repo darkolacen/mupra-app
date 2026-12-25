@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Prostorski pogoji">
+  <rect width="640" height="420" fill="#f7f3ea"/>
+  <g stroke="#d9d0bf" stroke-width="1">
+    <path d="M24 24h592M24 56h592M24 88h592M24 120h592M24 152h592M24 184h592M24 216h592M24 248h592M24 280h592M24 312h592M24 344h592M24 376h592"/>
+    <path d="M24 24v372M56 24v372M88 24v372M120 24v372M152 24v372M184 24v372M216 24v372M248 24v372M280 24v372M312 24v372M344 24v372M376 24v372M408 24v372M440 24v372M472 24v372M504 24v372M536 24v372M568 24v372M600 24v372"/>
+  </g>
+  <path d="M70 300c70-90 120-40 180-110 50-58 90-20 150-86 40-44 90-30 160-70" fill="none" stroke="#8aa0a4" stroke-width="10" opacity="0.45"/>
+  <rect x="118" y="96" width="150" height="118" fill="#dfe6d4" stroke="#5d6b4a"/>
+  <rect x="286" y="128" width="168" height="142" fill="#efe6d2" stroke="#8a6840"/>
+  <rect x="470" y="168" width="92" height="96" fill="#e4ddd0" stroke="#4a5854"/>
+  <text x="136" y="160" fill="#5d6b4a" font-family="IBM Plex Sans, sans-serif" font-size="15">ZELENE</text>
+  <text x="318" y="204" fill="#8a6840" font-family="IBM Plex Sans, sans-serif" font-size="15">STANOVANJSKA</text>
+  <text x="486" y="220" fill="#4a5854" font-family="IBM Plex Sans, sans-serif" font-size="13">MEŠANA</text>
+  <text x="70" y="64" fill="#4a5854" font-family="IBM Plex Sans, sans-serif" font-size="16">PROSTORSKI POGOJI · ODMIKI · NAMENSKA RABA</text>
+</svg>
