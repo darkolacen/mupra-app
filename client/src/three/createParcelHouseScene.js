@@ -153,7 +153,7 @@ export function createParcelHouseScene(canvas, { reducedMotion = false } = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(IVORY);
-  scene.fog = new THREE.Fog(IVORY, 28, 52);
+  scene.fog = new THREE.Fog(IVORY, 30, 58);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
   camera.position.set(10.2, 6.8, 12.4);
@@ -245,11 +245,11 @@ export function createParcelHouseScene(canvas, { reducedMotion = false } = {}) {
     const bob = reducedMotion ? 0 : Math.sin(elapsed * 0.55) * 0.08;
 
     const narrow = width < 720;
-    const azimuth = lerp(0.72, 1.18, scrollT) + ambient;
-    const radius = lerp(narrow ? 19.2 : 15.4, narrow ? 16.8 : 13.1, scrollT);
-    const elevation = lerp(narrow ? 8.2 : 7.1, narrow ? 6.4 : 5.5, scrollT) + bob;
+    const azimuth = lerp(narrow ? 0.64 : 0.88, narrow ? 1.0 : 1.16, scrollT) + ambient;
+    const radius = lerp(narrow ? 19.2 : 16.6, narrow ? 17.2 : 14.6, scrollT);
+    const elevation = lerp(narrow ? 8.2 : 7.4, narrow ? 7.0 : 6.2, scrollT) + bob;
     camera.position.set(Math.sin(azimuth) * radius, elevation, Math.cos(azimuth) * radius);
-    camera.lookAt(0.2, 1.7, 0.1);
+    camera.lookAt(narrow ? 0.08 : -4.15, narrow ? 3.95 : 1.52, 0.1);
 
     const sunAzimuth = lerp(-0.85, 0.55, scrollT);
     const sunElev = lerp(0.92, 0.62, scrollT);

@@ -19,6 +19,10 @@ export default function LandingPage() {
   return (
     <>
       <section className="hero" data-testid="hero">
+        <div className="hero__backdrop" data-testid="hero-stage">
+          <ParcelHouseCanvas reducedMotion={reducedMotion} />
+          <div className="hero__veil" aria-hidden="true" />
+        </div>
         <div className="hero__copy">
           <p className="eyebrow">Maribor · od aprila 2008</p>
           <h1>Mupra d.o.o.</h1>
@@ -36,13 +40,6 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
-        <figure className="hero__stage" data-testid="hero-stage">
-          <ParcelHouseCanvas reducedMotion={reducedMotion} />
-          <figcaption>
-            <span>Parcela · odmiki</span>
-            <span>Svetla dnevna senca sledi pomiku strani</span>
-          </figcaption>
-        </figure>
       </section>
 
       <section className="section" id="o-nas">
