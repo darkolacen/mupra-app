@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Katastrski načrt parcele z odmiki in sloji dovoljenj">
+  <rect width="960" height="640" fill="#eef3f5"/>
+  <g stroke="#c5d2d8" stroke-width="1">
+    <path d="M0 80h960M0 160h960M0 240h960M0 320h960M0 400h960M0 480h960M0 560h960"/>
+    <path d="M80 0v640M160 0v640M240 0v640M320 0v640M400 0v640M480 0v640M560 0v640M640 0v640M720 0v640M800 0v640M880 0v640"/>
+  </g>
+  <g fill="#e7efe4" stroke="#2f5f78" stroke-width="1.4">
+    <rect x="120" y="150" width="150" height="120"/>
+    <rect x="280" y="150" width="150" height="120"/>
+    <rect x="440" y="150" width="150" height="120"/>
+    <rect x="120" y="360" width="150" height="130"/>
+    <rect x="440" y="360" width="150" height="130"/>
+  </g>
+  <rect x="280" y="280" width="150" height="70" fill="#f3e3b0" stroke="#2f5f78" stroke-width="1.6"/>
+  <rect x="302" y="296" width="106" height="40" fill="none" stroke="#c9842a" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <rect x="318" y="304" width="74" height="24" fill="#f7f4ee" stroke="#2f5f78" stroke-width="1.2"/>
+  <g fill="#f7fbfe" stroke="#2f5f78" stroke-width="1.2">
+    <rect x="640" y="210" width="180" height="46"/>
+    <rect x="640" y="266" width="180" height="46"/>
+    <rect x="640" y="322" width="180" height="46"/>
+    <rect x="640" y="378" width="180" height="46"/>
+  </g>
+  <g fill="#1d4f66" font-family="IBM Plex Mono, monospace" font-size="16">
+    <text x="700" y="239">IZP</text>
+    <text x="700" y="295">DGD</text>
+    <text x="700" y="351">PZI</text>
+    <text x="700" y="407">PID</text>
+    <text x="328" y="322">140/1</text>
+  </g>
+  <g fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13">
+    <text x="28" y="36">MUPRA · KATASTRSKI NAČRT PARCELE</text>
+    <text x="28" y="612">ODMIKI · PROSTORSKI OKVIR · IZP → DGD → PZI → PID</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Gradbeni inžiniring — načrt in masa objekta">
+  <rect width="640" height="400" fill="#102433"/>
+  <g stroke="#1f4660" stroke-width="1">
+    <path d="M0 50h640M0 100h640M0 150h640M0 200h640M0 250h640M0 300h640M0 350h640"/>
+    <path d="M40 0v400M80 0v400M120 0v400M160 0v400M200 0v400M240 0v400M280 0v400M320 0v400M360 0v400M400 0v400M440 0v400M480 0v400M520 0v400M560 0v400M600 0v400"/>
+  </g>
+  <g fill="none" stroke="#d7c4a3" stroke-width="1.8">
+    <rect x="70" y="70" width="220" height="250"/>
+    <path d="M70 140h220M70 210h220M70 280h220M140 70v250M210 70v250"/>
+    <circle cx="175" cy="175" r="28"/>
+    <path d="M175 147v56M147 175h56"/>
+  </g>
+  <g fill="none" stroke="#7ec8e3" stroke-width="1.6">
+    <polygon points="360,250 470,292 560,250 450,208"/>
+    <polygon points="380,168 470,204 545,168 455,132"/>
+    <polygon points="380,168 380,250 470,292 470,204"/>
+    <polygon points="470,204 470,292 545,250 545,168"/>
+  </g>
+  <text x="70" y="352" fill="#d7c4a3" font-family="IBM Plex Mono, monospace" font-size="13">IZP · DGD · PZI · PID</text>
+</svg>

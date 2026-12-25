@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-label="Preverjanje zemljiške knjige, zazidljivosti in odmikov parcele">
+  <rect width="1280" height="760" fill="#f4f1ea"/>
+  <g stroke="#d7e0e4" stroke-width="1">
+    <path d="M0 40h1280M0 80h1280M0 120h1280M0 160h1280M0 200h1280M0 240h1280M0 280h1280M0 320h1280M0 360h1280M0 400h1280M0 440h1280M0 480h1280M0 520h1280M0 560h1280M0 600h1280M0 640h1280M0 680h1280M0 720h1280"/>
+    <path d="M40 0v760M80 0v760M120 0v760M160 0v760M200 0v760M240 0v760M280 0v760M320 0v760M360 0v760M400 0v760M440 0v760M480 0v760M520 0v760M560 0v760M600 0v760M640 0v760M680 0v760M720 0v760M760 0v760M800 0v760M840 0v760M880 0v760M920 0v760M960 0v760M1000 0v760M1040 0v760M1080 0v760M1120 0v760M1160 0v760M1200 0v760M1240 0v760"/>
+  </g>
+  <rect x="36" y="28" width="1208" height="704" fill="#fbfaf6" stroke="#2f5f78" stroke-width="1.4"/>
+  <text x="64" y="72" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="2">MUPRA · PREVERJANJE PARCELE</text>
+  <text x="64" y="108" fill="#1b313c" font-family="Noto Serif, serif" font-size="32">Zemljiška knjiga, zazidljivost in odmiki</text>
+  <text x="64" y="138" fill="#5c6b76" font-family="IBM Plex Sans, sans-serif" font-size="15">Ilustrativni prikaz pred nakupom: parcela 140/1, k.o. Maribor I</text>
+
+  <g transform="translate(64 168)">
+    <rect width="620" height="500" fill="#f7f5ef" stroke="#2f5f78" stroke-width="1.2"/>
+    <text x="24" y="36" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1.4">KATASTRSKI IZRIS</text>
+    <g fill="#e7efe4" stroke="#2f5f78" stroke-width="1.2">
+      <rect x="36" y="64" width="120" height="86"/>
+      <rect x="164" y="64" width="128" height="86"/>
+      <rect x="300" y="64" width="128" height="86"/>
+      <rect x="436" y="64" width="148" height="86"/>
+      <rect x="36" y="250" width="120" height="92"/>
+      <rect x="436" y="250" width="148" height="92"/>
+      <rect x="36" y="350" width="120" height="92"/>
+      <rect x="164" y="350" width="128" height="92"/>
+      <rect x="300" y="350" width="128" height="92"/>
+      <rect x="436" y="350" width="148" height="92"/>
+    </g>
+    <rect x="36" y="158" width="548" height="84" fill="#d5dee3"/>
+    <text x="250" y="206" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13">Cesta</text>
+    <rect x="164" y="250" width="264" height="92" fill="#efd48a" stroke="#2f5f78" stroke-width="1.6"/>
+    <rect x="188" y="268" width="216" height="56" fill="none" stroke="#c9842a" stroke-width="1.6" stroke-dasharray="8 6"/>
+    <rect x="214" y="280" width="164" height="32" fill="#fbfaf6" stroke="#2f5f78" stroke-width="1.2"/>
+    <g fill="#1b313c" font-family="IBM Plex Mono, monospace" font-size="13">
+      <text x="78" y="112">136/2</text>
+      <text x="210" y="112">136/1</text>
+      <text x="346" y="112">137/1</text>
+      <text x="490" y="112">138</text>
+      <text x="268" y="302">140/1</text>
+      <text x="78" y="302">134/4</text>
+      <text x="490" y="302">135/2</text>
+      <text x="78" y="402">142/2</text>
+      <text x="210" y="402">142/1</text>
+      <text x="354" y="402">141</text>
+      <text x="490" y="402">143/3</text>
+    </g>
+    <text x="188" y="262" fill="#8a5a16" font-family="IBM Plex Mono, monospace" font-size="11">ODMIKI</text>
+    <g fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="12">
+      <text x="36" y="472">Meja parcele</text>
+      <text x="176" y="472">Odmiki gradbene linije</text>
+      <text x="376" y="472">Obravnavana parcela</text>
+    </g>
+  </g>
+
+  <g transform="translate(716 168)">
+    <rect width="500" height="236" fill="#f7f5ef" stroke="#2f5f78" stroke-width="1.2"/>
+    <text x="24" y="36" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1.4">ZEMLJIŠKA KNJIGA</text>
+    <text x="24" y="68" fill="#1b313c" font-family="Noto Serif, serif" font-size="22">Kaj preverimo pred nakupom</text>
+    <g fill="#1b313c" font-family="IBM Plex Sans, sans-serif" font-size="16">
+      <text x="24" y="108">Lastništvo in vpis v zemljiško knjigo</text>
+      <text x="24" y="140">Obremenitve, služnosti in predkupna pravica</text>
+      <text x="24" y="172">Pravica graditi na obravnavani parceli</text>
+      <text x="24" y="204">Skladnost oblike in velikosti zemljišča</text>
+    </g>
+  </g>
+
+  <g transform="translate(716 424)">
+    <rect width="500" height="244" fill="#f7f5ef" stroke="#2f5f78" stroke-width="1.2"/>
+    <text x="24" y="36" fill="#2f5f78" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1.4">ZAZIDLJIVOST IN MNENJA</text>
+    <text x="24" y="68" fill="#1b313c" font-family="Noto Serif, serif" font-size="22">Pogoji za zakonito umestitev</text>
+    <g fill="#1b313c" font-family="IBM Plex Sans, sans-serif" font-size="16">
+      <text x="24" y="108">Ali je parcela zazidljiva po občinskem aktu</text>
+      <text x="24" y="140">Ali je gradbeni poseg izvedljiv</text>
+      <text x="24" y="172">Ali bodo mnenja pristojnih organov problematična</text>
+      <text x="24" y="204">Ali je mogoče pridobiti gradbeno dovoljenje</text>
+    </g>
+  </g>
+</svg>
