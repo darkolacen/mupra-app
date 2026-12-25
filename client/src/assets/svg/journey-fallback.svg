@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="Zakoličena parcela z odmiki in umeščenim objektom">
+  <rect width="720" height="560" fill="#f3eee3"/>
+  <g stroke="#c9d3c4" stroke-width="1">
+    <path d="M40 40h640M40 80h640M40 120h640M40 160h640M40 200h640M40 240h640M40 280h640M40 320h640M40 360h640M40 400h640M40 440h640M40 480h640M40 520h640"/>
+    <path d="M40 40v480M80 40v480M120 40v480M160 40v480M200 40v480M240 40v480M280 40v480M320 40v480M360 40v480M400 40v480M440 40v480M480 40v480M520 40v480M560 40v480M600 40v480M640 40v480M680 40v480"/>
+  </g>
+  <polygon points="168,128 548,108 572,412 148,432" fill="#c9dcbd" stroke="#1f6b45" stroke-width="3"/>
+  <polygon points="214,176 502,160 518,368 198,384" fill="none" stroke="#c46a45" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="268" y="214" width="176" height="128" fill="#f7f4ee" stroke="#2b5640" stroke-width="2"/>
+  <rect x="268" y="198" width="176" height="18" fill="#2b5640"/>
+  <rect x="338" y="292" width="28" height="50" fill="#c46a45"/>
+  <rect x="292" y="236" width="36" height="28" fill="#b7d0dc"/>
+  <rect x="384" y="236" width="36" height="28" fill="#b7d0dc"/>
+  <g fill="#c4922a">
+    <circle cx="168" cy="128" r="6"/>
+    <circle cx="548" cy="108" r="6"/>
+    <circle cx="572" cy="412" r="6"/>
+    <circle cx="148" cy="432" r="6"/>
+  </g>
+  <text x="360" y="500" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="18" fill="#1f6b45">Parcela · odmiki · gradbeno dovoljenje</text>
+</svg>
